@@ -63,3 +63,6 @@ Desktop.ini
 
 # Claude Code local settings
 .claude/
+
+# The connection presets, passwords included: never commit them
+oracle_query_settings.json

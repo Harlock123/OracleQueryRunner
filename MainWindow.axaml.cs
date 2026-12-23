@@ -13,9 +13,21 @@ namespace OracleQueryRunner;
 public partial class MainWindow : Window
 {
     private const string SettingsFileName = "oracle_query_settings.json";
-    private string SettingsFilePath => Path.Combine(
-        Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory,
-        SettingsFileName);
+    private string SettingsFilePath => Path.Combine(SettingsFolder(), SettingsFileName);
+
+    /// <summary>
+    /// The folder the program is in; on macOS, the folder the OracleQueryRunner.app bundle is in, since a file
+    /// written inside the signed bundle would break its seal.
+    /// </summary>
+    private static string SettingsFolder()
+    {
+        var folder = Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory;
+        var contents = Path.GetDirectoryName(folder);
+        if (Path.GetFileName(folder) == "MacOS" && Path.GetFileName(contents) == "Contents"
+            && Path.GetDirectoryName(contents) is { } app && app.EndsWith(".app", StringComparison.OrdinalIgnoreCase))
+            return Path.GetDirectoryName(app) ?? folder;
+        return folder;
+    }
 
     private string _activeConnectionString = string.Empty;
     private CheckBox[] _connCheckBoxes = null!;

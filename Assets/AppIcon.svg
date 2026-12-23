@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Oracle Query Runner's icon: a results grid and the run button that fills it, on the dark panel the AVA
+       apps share. The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb380"/>
+      <stop offset="1" stop-color="#e0703a"/>
+    </linearGradient>
+    <linearGradient id="run" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9f27c"/>
+      <stop offset="1" stop-color="#73a83e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#ff9e64" stroke-opacity="0.6" stroke-width="5"/>
+
+  <!-- the results grid: a header row and three rows of cells -->
+  <clipPath id="grid"><rect x="34" y="48" width="188" height="150" rx="18"/></clipPath>
+  <g clip-path="url(#grid)">
+    <rect x="34" y="48" width="188" height="150" fill="#1f2335"/>
+    <rect x="34" y="48" width="188" height="38" fill="url(#head)"/>
+  </g>
+  <g stroke="#565f89" stroke-width="5">
+    <path d="M34 124 H222 M34 161 H222"/>
+    <path d="M98 86 V198 M160 86 V198"/>
+  </g>
+  <path d="M98 48 V86 M160 48 V86" stroke="#1a1b26" stroke-opacity="0.45" stroke-width="5"/>
+  <rect x="34" y="48" width="188" height="150" rx="18" fill="none" stroke="#c0caf5" stroke-width="6"/>
+  <!-- values in the cells -->
+  <g stroke="#7aa2f7" stroke-width="9" stroke-linecap="round">
+    <path d="M50 105 H82 M114 105 H144 M50 143 H76 M114 143 H138"/>
+  </g>
+
+  <!-- the run button -->
+  <circle cx="184" cy="186" r="50" fill="url(#run)" stroke="#16161e" stroke-width="10"/>
+  <path d="M170 162 L170 210 L210 186 Z" fill="#1a1b26" stroke="#1a1b26" stroke-width="6" stroke-linejoin="round"/>
+</svg>
